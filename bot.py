@@ -1,4 +1,3 @@
-
 import os
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import (
@@ -11,7 +10,7 @@ from telegram.ext import (
 )
 
 TOKEN = os.getenv("BOT_TOKEN")
-OWNER_CHAT_ID = 1161748849
+OWNER_CHAT_ID = int(os.getenv("OWNER_CHAT_ID"))
 
 CABANAS = {
     "paseo": {
@@ -293,7 +292,12 @@ def main():
 
     print("Bot de Cabañas Mazamitla iniciado correctamente.")
 
-    aplicacion.run_polling()
+    aplicacion.run_webhook(
+        listen="0.0.0.0",
+        port=int(os.environ.get("PORT", "10000")),
+        url_path=TOKEN,
+        webhook_url=f"https://{os.environ['RENDER_EXTERNAL_HOSTNAME']}/{TOKEN}"
+    )
 
 async def probar_notificacion(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await context.bot.send_message(
